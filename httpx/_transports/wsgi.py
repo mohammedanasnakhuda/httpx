@@ -88,7 +88,7 @@ class WSGITransport(BaseTransport):
         self.remote_addr = remote_addr
         self.wsgi_errors = wsgi_errors
 
-    def handle_request(self, request: Request) -> Response:
+    def _build_environ(self, request: Request) -> dict[str, typing.Any]:
         request.read()
         wsgi_input = io.BytesIO(request.content)
 
@@ -110,11 +110,17 @@ class WSGITransport(BaseTransport):
             "SERVER_PROTOCOL": "HTTP/1.1",
             "REMOTE_ADDR": self.remote_addr,
         }
+
         for header_key, header_value in request.headers.raw:
             key = header_key.decode("ascii").upper().replace("-", "_")
             if key not in ("CONTENT_TYPE", "CONTENT_LENGTH"):
                 key = "HTTP_" + key
             environ[key] = header_value.decode("ascii")
+
+        return environ
+
+    def handle_request(self, request: Request) -> Response:
+        environ = self._build_environ(request)
 
         seen_status = None
         seen_response_headers = None
