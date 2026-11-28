@@ -92,6 +92,10 @@ class Timeout:
         write: None | float | UnsetType = UNSET,
         pool: None | float | UnsetType = UNSET,
     ) -> None:
+        all_timeout_values_set = all(
+            not isinstance(value, UnsetType)
+            for value in (connect, read, write, pool)
+        )
         if isinstance(timeout, Timeout):
             # Passed as a single explicit Timeout.
             assert connect is UNSET
@@ -108,12 +112,7 @@ class Timeout:
             self.read = timeout[1]
             self.write = None if len(timeout) < 3 else timeout[2]
             self.pool = None if len(timeout) < 4 else timeout[3]
-        elif not (
-            isinstance(connect, UnsetType)
-            or isinstance(read, UnsetType)
-            or isinstance(write, UnsetType)
-            or isinstance(pool, UnsetType)
-        ):
+        elif all_timeout_values_set:
             self.connect = connect
             self.read = read
             self.write = write
