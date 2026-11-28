@@ -30,7 +30,7 @@ from ._exceptions import (
     StreamConsumed,
     request_context,
 )
-from ._multipart import get_multipart_boundary_from_content_type
+from ._multipart import get_multipart_boundary
 from ._status_codes import codes
 from ._types import (
     AsyncByteStream,
@@ -410,7 +410,7 @@ class Request:
                 data=data,
                 files=files,
                 json=json,
-                boundary=get_multipart_boundary_from_content_type(
+                boundary=get_multipart_boundary(
                     content_type=content_type.encode(self.headers.encoding)
                     if content_type
                     else None
@@ -430,7 +430,7 @@ class Request:
             #
             # Using `stream=...` will not automatically include *any*
             # auto-populated headers.
-            #
+            # 
             # As an end-user you don't really need `stream=...`. It's only
             # useful when:
             #

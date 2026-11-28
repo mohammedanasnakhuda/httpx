@@ -53,7 +53,7 @@ def _guess_content_type(filename: str | None) -> str | None:
     return None
 
 
-def get_multipart_boundary_from_content_type(
+def get_multipart_boundary(
     content_type: bytes | None,
 ) -> bytes | None:
     if not content_type or not content_type.startswith(b"multipart/form-data"):
