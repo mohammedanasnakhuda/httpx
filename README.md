@@ -115,6 +115,45 @@ The [Developer Interface](https://www.python-httpx.org/api/) provides a comprehe
 
 To find out about tools that integrate with HTTPX, see [Third Party Packages](https://www.python-httpx.org/third_party_packages/).
 
+## Development Setup
+
+To set up the project from source, create a virtual environment:
+
+```shell
+python -m venv .venv
+```
+
+Activate the virtual environment.
+
+On Windows PowerShell:
+
+```shell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install the development dependencies:
+
+```shell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Run the code quality checks:
+
+```shell
+ruff format httpx tests --check
+mypy httpx tests
+ruff check httpx tests
+```
+
+Run the test suite:
+
+```shell
+pytest
+```
+
+The repository also includes the `scripts/test` script, which runs the project checks, test suite, and coverage checks.
+
 ## Contribute
 
 If you want to contribute with HTTPX check out the [Contributing Guide](https://www.python-httpx.org/contributing/) to learn how to start.
