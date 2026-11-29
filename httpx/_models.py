@@ -430,7 +430,7 @@ class Request:
             #
             # Using `stream=...` will not automatically include *any*
             # auto-populated headers.
-            # 
+            #
             # As an end-user you don't really need `stream=...`. It's only
             # useful when:
             #
